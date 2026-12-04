@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webka — сайт 7 күндө</title>
+<meta name="description" content="Webka — Бишкекте бизнеске 7 күндө сайт: онлайн анкета, каталог, WhatsApp аркылуу заказ. Төлөм — сайт ишке киргенден кийин.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local studio, plain Kyrgyz, money-honest
+   IDEA: a browser window — every section sits like a page opening on a phone
+   PICTURE: two real phone screens of our demo sites, tilted, on a deep indigo field
+   COLOUR and TYPE: indigo #14164a dominant, white support, signal green #22c55e accent; Inter 800/500
+   LAYOUT: full-width bands, hero picture right on desktop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d24);--ink:light-dark(#11132e,#eef0ff);--mut:light-dark(#5a607a,#a9afcf);--ind:#14164a;--ind2:#232781;--grn:#22c55e;--grn-d:#0b3d1f;--line:light-dark(#e7e8f2,#24285a);--card:light-dark(#f6f7fc,#14173a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,7vw,104px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:16.5px;text-decoration:none;border:0;cursor:pointer}
+.btn svg{width:22px;height:22px}
+.btn-g{background:var(--grn);color:var(--grn-d)}
+.btn-o{border:2px solid rgba(255,255,255,.28);color:#fff}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--grn);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ind) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo{font-weight:900;font-size:26px;letter-spacing:-1px;text-decoration:none}.logo span{color:var(--grn)}
+.nav nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.nr{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#cdd2f7;font:700 13.5px/1 Inter,sans-serif;min-height:36px;min-width:42px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ind)}
+@media(max-width:820px){.nav nav{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">web<span>ka</span></a>
+  <nav><a href="#work">Мисалдар</a><a href="#price">Баалар</a><a href="#how">Кантип иштейбиз</a><a href="#faq">Суроолор</a></nav>
+  <div class="nr"><div class="lang" role="group" aria-label="Тил / Язык"><button type="button" data-l="ky" aria-pressed="true">KG</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+  <a class="btn btn-g" href="https://wa.me/996501923086?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC!%20%D0%A1%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(900px 600px at 85% 0,#2c33a6 0,transparent 60%),var(--ind);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--grn)}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;margin:20px 0 18px}
+.hero h1 b{color:var(--grn);font-weight:900}
+.hero p.lead{font-size:18.5px;color:#cdd2f7;max-width:34em;margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:34px;font-size:14.5px;color:#cdd2f7}
+.facts b{display:block;color:#fff;font-size:26px;font-weight:800}
+.phones{position:relative;height:clamp(420px,46vw,560px)}
+.ph{position:absolute;width:clamp(190px,21vw,258px);aspect-ratio:390/780;border-radius:36px;background:#05061a;padding:9px;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 2px #2d3270}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px;display:block}
+.ph.a{left:6%;top:6%;transform:rotate(-6deg)}
+.ph.b{right:4%;top:0;transform:rotate(5deg)}
+.ph .tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ind);font-weight:800;font-size:13.5px;padding:7px 12px;border-radius:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.phones{height:420px;max-width:460px;width:100%;margin:0 auto}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="pill"><i></i>Бишкек · бизнес үчүн сайттар</span>
+    <h1>Бизнесиңизге <b>7 күндө</b> сайт. Төлөм — ишке киргенден кийин.</h1>
+    <p class="lead">Кардарларыңыз баасын өзү көрөт, анкетаны 3 мүнөттө толтурат, заказды WhatsApp аркылуу жиберет — сиз уктап жатсаңыз да.</p>
+    <div class="ctas">
+      <a class="btn btn-g" href="https://wa.me/996501923086?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC!%20%D0%90%D0%BA%D1%8B%D1%81%D1%8B%D0%B7%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Акысыз демо алуу</a>
+      <a class="btn btn-o" href="#work">Мисалдарды көрүү</a>
+    </div>
+    <div class="facts">
+      <div><b>7 күн</b>сайт даяр болот</div>
+      <div><b>0 сом</b>алдын ала төлөм</div>
+      <div><b>KG · RU</b>эки тилде</div>
+    </div>
+  </div>
+  <div class="phones" aria-label="Демо сайттардын скриншоттору">
+    <div class="ph a"><img src="agency-2.jpg" alt="Агенттик сайтындагы онлайн анкета"><span class="tag">Онлайн анкета</span></div>
+    <div class="ph b"><img src="shop-1.jpg" alt="Дүкөн сайтындагы каталог"><span class="tag">Каталог жана заказ</span></div>
+  </div>
+</div></section>
+
+<style>
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.pain .q{display:inline-block;background:light-dark(#ffe9e9,#3a1820);color:light-dark(#b42318,#ff9b9b);font-weight:700;font-size:14.5px;padding:7px 12px;border-radius:12px 12px 12px 4px}
+.pain h3{font-size:21px;margin:16px 0 8px}
+.pain p{color:var(--mut);margin:0}
+.sub{color:var(--mut);font-size:18px;max-width:40em;margin:14px 0 0}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Instagram жакшы. Бирок кардар күтүп отурбайт.</h2>
+  <p class="sub">Директке келген ар бир суроого жооп жазганча кардар башка жактан сатып алып коюшу мүмкүн. Сайт ошол суроолорго өзү жооп берет.</p>
+  <div class="pains">
+    <div class="pain"><span class="q">Баасы канча?</span><h3>Баалар дайыма көрүнүп турат</h3><p>Каталогдо ар бир товардын баасы жана «бар / калган жок» белгиси. Жүз жолу кайталап жазуунун кереги жок.</p></div>
+    <div class="pain"><span class="q">Кеңсеге келишим керекпи?</span><h3>Анкета онлайн толтурулат</h3><p>Айылдагы кардар да 3 мүнөттө телефондон толтурат. Даяр анкета сиздин WhatsApp'ка келет.</p></div>
+    <div class="pain"><span class="q">Түнкүсүн жазсам болобу?</span><h3>Заказ 24 саат кабыл алынат</h3><p>Кардар түн ичинде себетин толтуруп жиберет. Эртең менен WhatsApp'та даяр заказ сизди күтөт.</p></div>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--card);border-block:1px solid var(--line)}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.work{background:var(--bg);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.shots{display:flex;gap:14px;justify-content:center;padding:28px 20px 0;height:330px;overflow:hidden}
+.shots.i{background:linear-gradient(160deg,#232781,#14164a)}.shots.s{background:linear-gradient(160deg,#245a40,#12301f)}
+.shots img{width:44%;max-width:190px;border-radius:20px 20px 0 0;border:6px solid #05061a;border-bottom:0;object-fit:cover;object-position:top;height:100%}
+.work .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.work h3{font-size:24px}
+.work ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--mut)}
+.work li{display:flex;gap:10px}.work li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--grn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b3d1f' stroke-width='4'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.work .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.work .from{font-weight:800;font-size:20px;white-space:nowrap}
+.btn-d{background:var(--ind);color:#fff}
+:root[data-theme=dark] .btn-d{background:#2a2f8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn-d{background:#2a2f8f}}
+.note{font-size:13.5px;color:var(--mut);margin-top:18px}
+@media(max-width:860px){.works{grid-template-columns:1fr}.shots{height:280px}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Мисалдар: ачып, өзүңүз басып көрүңүз</h2>
+  <p class="sub">Бул демо сайттар толук иштейт: анкета толтурулат, товар себетке салынат, заказ WhatsApp'ка даярдалат.</p>
+  <div class="works">
+    <article class="work">
+      <div class="shots i"><img src="agency-1.jpg" alt="Агенттик сайтынын башкы бети"><img src="agency-2.jpg" alt="Агенттик сайтынын анкетасы"></div>
+      <div class="body">
+        <h3>Агенттик же кызмат көрсөтүү үчүн</h3>
+        <ul><li>3 кадамдуу онлайн анкета → WhatsApp</li><li>Вакансиялар же кызматтар карточкасы</li><li>Лицензия, пикирлер, суроо-жооп бөлүмү</li><li>Кыргызча / орусча которгуч</li></ul>
+        <div class="row"><span class="from">25 000 сомдон</span><a class="btn btn-d" href="demos/agency.html" target="_blank" rel="noopener">Демону ачуу</a></div>
+      </div>
+    </article>
+    <article class="work">
+      <div class="shots s"><img src="shop-1.jpg" alt="Дүкөн сайтынын каталогу"><img src="shop-2.jpg" alt="Дүкөн сайтынын себети"></div>
+      <div class="body">
+        <h3>Дүкөн үчүн каталог-сайт</h3>
+        <ul><li>Издөө жана категориялар</li><li>Баа, «бар / жок» белгиси, арзандатуулар</li><li>Себет жана WhatsApp аркылуу заказ</li><li>Товарларды Google Таблицадан өзүңүз жаңылайсыз</li></ul>
+        <div class="row"><span class="from">35 000 сомдон</span><a class="btn btn-d" href="demos/shop.html" target="_blank" rel="noopener">Демону ачуу</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note">Демолордогу аттар, товарлар жана баалар — үлгү. Сиздин сайт сиздин маалымат менен жасалат.</p>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.plan.hot{background:var(--ind);color:#fff;border-color:var(--ind)}
+.plan h3{font-size:20px}
+.plan .p{font-size:clamp(32px,3.6vw,40px);font-weight:900;letter-spacing:-1px;white-space:nowrap}.plan .p small{font-size:16px;font-weight:600;letter-spacing:0;opacity:.75}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px}
+.plan li{padding-left:24px;position:relative}.plan li::before{content:"✓";position:absolute;left:0;color:var(--grn);font-weight:900}
+.plan .muted{color:var(--mut);font-size:15px;margin:0}.plan.hot .muted{color:#c9cef5}
+.plan .btn{margin-top:auto}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="price"><div class="wrap">
+  <h2>Баалар ачык. Алдын ала төлөм жок.</h2>
+  <p class="sub">Сайтты көрүп, иштеп жатканын текшергенден кийин гана төлөйсүз. Доменди (мисалы, сиздин-ат.kg) өз атыңызга өзүңүз аласыз — сайт толугу менен сиздики.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Бир беттик сайт</h3><div class="p">15 000 <small>сом</small></div>
+      <p class="muted">Чакан бизнес, уста, кафе үчүн.</p>
+      <ul><li>Бир баракта бардык маалымат</li><li>WhatsApp жана телефон баскычтары</li><li>Карта жана дарек</li><li>5 күндө даяр</li></ul>
+      <a class="btn btn-d" href="https://wa.me/996501923086?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC!%20%D0%91%D0%B8%D1%80%20%D0%B1%D0%B5%D1%82%D1%82%D0%B8%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener">Сурап билүү</a>
+    </div>
+    <div class="plan hot">
+      <h3>Сайт + онлайн анкета</h3><div class="p">25 000 <small>сом</small></div>
+      <p class="muted">Агенттиктер, курстар, клиникалар үчүн.</p>
+      <ul><li>Бир нече бөлүм, кыргызча / орусча</li><li>Кадамдуу анкета → WhatsApp</li><li>Кызматтар, пикирлер, суроо-жооп</li><li>2 жолу акысыз оңдоо</li></ul>
+      <a class="btn btn-g" href="https://wa.me/996501923086?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC!%20%D0%90%D0%BD%D0%BA%D0%B5%D1%82%D0%B0%D1%81%D1%8B%20%D0%B1%D0%B0%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener">Акысыз демо алуу</a>
+    </div>
+    <div class="plan">
+      <h3>Каталог-дүкөн</h3><div class="p">35 000 <small>сом</small></div>
+      <p class="muted">Instagram-дүкөндөр жана соода үчүн.</p>
+      <ul><li>Издөө, категориялар, себет</li><li>Заказ WhatsApp аркылуу</li><li>Товарлар Google Таблицадан</li><li>2 жолу акысыз оңдоо</li></ul>
+      <a class="btn btn-d" href="https://wa.me/996501923086?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC!%20%D0%94%D2%AF%D0%BA%D3%A9%D0%BD%20%D2%AF%D1%87%D2%AF%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener">Сурап билүү</a>
+    </div>
+  </div>
+  <p class="note">Айлык колдоо (текст, баа, сүрөт жаңылоо) — 3 000 сом/ай, каалаган учурда токтотсо болот.</p>
+</div></section>
+
+<style>
+#how{background:var(--ind);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+.step{border-top:3px solid var(--grn);padding-top:18px}
+.step::before{counter-increment:s;content:counter(s);display:block;font-size:44px;font-weight:900;color:var(--grn);line-height:1;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:#c9cef5;font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>Кантип иштейбиз</h2>
+  <div class="steps">
+    <div class="step"><h3>Жазасыз</h3><p>WhatsApp'ка бизнесиңиздин түрүн жана Instagram баракчаңызды жибересиз.</p></div>
+    <div class="step"><h3>1 күндө демо</h3><p>Сиздин бизнеске ылайыкталган демо сайтты акысыз көрсөтөбүз.</p></div>
+    <div class="step"><h3>7 күндө сайт</h3><p>Логотип, тексттер, сүрөттөрдү алып, толук сайтты бүтүрөбүз.</p></div>
+    <div class="step"><h3>Көрүп, анан төлөйсүз</h3><p>Сайт иштеп жатканын текшерип, ыраазы болсоңуз — төлөйсүз.</p></div>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:820px;margin-top:30px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--grn);font-size:26px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin:10px 0 0}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2>Көп берилген суроолор</h2>
+  <div class="faq">
+    <details><summary>Эмне үчүн алдын ала төлөм албайсыздар?</summary><p>Сиз тобокелге барбашыңыз керек. Сайтты толук бүтүрүп, иштеп жатканын көрсөтөбүз — ыраазы болсоңуз гана төлөйсүз.</p></details>
+    <details><summary>Сайт кимдики болот?</summary><p>Сиздики. Домен сиздин атыңызга катталат, сайттын бардык файлдары сизге өткөрүлүп берилет.</p></details>
+    <details><summary>Ай сайын кошумча төлөм барбы?</summary><p>Милдеттүү эмес. Сайт бекер хостингде иштейт. Домен үчүн жылына бир жолу өзүңүз төлөйсүз. Сайтты биз жаңыласын десеңиз — айлык колдоо 3 000 сом.</p></details>
+    <details><summary>Мен компьютер колдоно албайм. Кыйын болобу?</summary><p>Жок. Бардыгын биз жасайбыз. Сизден логотип, тексттер жана сүрөттөр гана керек — аларды WhatsApp аркылуу эле жибересиз.</p></details>
+    <details><summary>Instagram баракчам бар, сайт эмнеге керек?</summary><p>Instagram'да кардар суроо берип, жооп күтөт. Сайтта баасын өзү көрөт, анкетаны же заказды өзү жиберет — 24 саат, сиздин катышууңузсуз.</p></details>
+  </div>
+</div></section>
+
+<style>
+.final{background:var(--grn);color:var(--grn-d);text-align:center}
+.final h2{font-size:clamp(32px,5vw,52px)}
+.final p{font-size:19px;margin:14px auto 26px;max-width:32em}
+.final .btn{background:var(--ind);color:#fff;min-height:58px;font-size:18px;padding:0 30px}
+footer{background:var(--ind);color:#c9cef5;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+footer a{color:#fff}
+</style>
+<section class="band final"><div class="wrap">
+  <h2>Бизнесиңиз үчүн демону эртең көрүңүз</h2>
+  <p>WhatsApp'ка бизнесиңиздин түрүн жазыңыз — 1 күндө акысыз демо даярдайбыз.</p>
+  <a class="btn" href="https://wa.me/996501923086?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC!%20%D0%90%D0%BA%D1%8B%D1%81%D1%8B%D0%B7%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener">WhatsApp'ка жазуу</a>
+  <p style="font-size:15px;margin-top:16px">+996 501 923 086</p>
+</div></section>
+<footer><div class="wrap">
+  <span>© 2026 Webka · Бишкек, Кыргызстан</span>
+  <span><a href="https://instagram.com/webka.kg" target="_blank" rel="noopener">Instagram: @webka.kg</a> · <a href="https://wa.me/996501923086" target="_blank" rel="noopener">WhatsApp</a></span>
+</div></footer>
+<script>
+{
+const RU={"Мисалдар": "Примеры", "Баалар": "Цены", "Кантип иштейбиз": "Как мы работаем", "Суроолор": "Вопросы", "Бишкек · бизнес үчүн сайттар": "Бишкек · сайты для бизнеса", "Бизнесиңизге": "Сайт для бизнеса", "7 күндө": "за 7 дней", "сайт. Төлөм — ишке киргенден кийин.": ". Оплата — после запуска.", "Кардарларыңыз баасын өзү көрөт, анкетаны 3 мүнөттө толтурат, заказды WhatsApp аркылуу жиберет — сиз уктап жатсаңыз да.": "Клиенты сами видят цены, заполняют анкету за 3 минуты и отправляют заказ через WhatsApp — даже пока вы спите.", "Акысыз демо алуу": "Получить бесплатное демо", "Мисалдарды көрүү": "Смотреть примеры", "7 күн": "7 дней", "сайт даяр болот": "и сайт готов", "0 сом": "0 сом", "алдын ала төлөм": "предоплата", "эки тилде": "на двух языках", "Онлайн анкета": "Онлайн-анкета", "Каталог жана заказ": "Каталог и заказ", "Instagram жакшы. Бирок кардар күтүп отурбайт.": "Instagram — это хорошо. Но клиент не будет ждать.", "Директке келген ар бир суроого жооп жазганча кардар башка жактан сатып алып коюшу мүмкүн. Сайт ошол суроолорго өзү жооп берет.": "Пока вы отвечаете на каждый вопрос в директе, клиент может купить в другом месте. Сайт отвечает на эти вопросы сам.", "Баасы канча?": "Сколько стоит?", "Баалар дайыма көрүнүп турат": "Цены всегда на виду", "Каталогдо ар бир товардын баасы жана «бар / калган жок» белгиси. Жүз жолу кайталап жазуунун кереги жок.": "В каталоге у каждого товара есть цена и отметка «в наличии / нет». Не нужно писать одно и то же сто раз.", "Кеңсеге келишим керекпи?": "Нужно приезжать в офис?", "Анкета онлайн толтурулат": "Анкета заполняется онлайн", "Айылдагы кардар да 3 мүнөттө телефондон толтурат. Даяр анкета сиздин WhatsApp'ка келет.": "Даже клиент из села заполнит её с телефона за 3 минуты. Готовая анкета придёт вам в WhatsApp.", "Түнкүсүн жазсам болобу?": "Можно написать ночью?", "Заказ 24 саат кабыл алынат": "Заказы принимаются 24 часа", "Кардар түн ичинде себетин толтуруп жиберет. Эртең менен WhatsApp'та даяр заказ сизди күтөт.": "Клиент собирает корзину ночью и отправляет. Утром в WhatsApp вас ждёт готовый заказ.", "Мисалдар: ачып, өзүңүз басып көрүңүз": "Примеры: откройте и попробуйте сами", "Бул демо сайттар толук иштейт: анкета толтурулат, товар себетке салынат, заказ WhatsApp'ка даярдалат.": "Эти демо-сайты полностью рабочие: анкета заполняется, товар кладётся в корзину, заказ готовится для WhatsApp.", "Агенттик же кызмат көрсөтүү үчүн": "Для агентств и услуг", "3 кадамдуу онлайн анкета → WhatsApp": "Онлайн-анкета в 3 шага → WhatsApp", "Вакансиялар же кызматтар карточкасы": "Карточки вакансий или услуг", "Лицензия, пикирлер, суроо-жооп бөлүмү": "Лицензия, отзывы, раздел вопросов", "Кыргызча / орусча которгуч": "Переключатель кыргызский / русский", "25 000 сомдон": "от 25 000 сом", "Демону ачуу": "Открыть демо", "Дүкөн үчүн каталог-сайт": "Сайт-каталог для магазина", "Издөө жана категориялар": "Поиск и категории", "Баа, «бар / жок» белгиси, арзандатуулар": "Цены, наличие, скидки", "Себет жана WhatsApp аркылуу заказ": "Корзина и заказ через WhatsApp", "Товарларды Google Таблицадан өзүңүз жаңылайсыз": "Товары обновляете сами через Google Таблицу", "35 000 сомдон": "от 35 000 сом", "Демолордогу аттар, товарлар жана баалар — үлгү. Сиздин сайт сиздин маалымат менен жасалат.": "Названия, товары и цены в демо — примеры. Ваш сайт делается с вашими данными.", "Баалар ачык. Алдын ала төлөм жок.": "Цены открыты. Без предоплаты.", "Сайтты көрүп, иштеп жатканын текшергенден кийин гана төлөйсүз. Доменди (мисалы, сиздин-ат.kg) өз атыңызга өзүңүз аласыз — сайт толугу менен сиздики.": "Вы платите только после того, как увидели и проверили работающий сайт. Домен (например, ваше-имя.kg) оформляете на себя — сайт полностью ваш.", "Бир беттик сайт": "Одностраничный сайт", "сом": "сом", "Чакан бизнес, уста, кафе үчүн.": "Для малого бизнеса, мастеров, кафе.", "Бир баракта бардык маалымат": "Вся информация на одной странице", "WhatsApp жана телефон баскычтары": "Кнопки WhatsApp и звонка", "Карта жана дарек": "Карта и адрес", "5 күндө даяр": "Готов за 5 дней", "Сурап билүү": "Узнать подробнее", "Сайт + онлайн анкета": "Сайт + онлайн-анкета", "Агенттиктер, курстар, клиникалар үчүн.": "Для агентств, курсов, клиник.", "Бир нече бөлүм, кыргызча / орусча": "Несколько разделов, кыргызский / русский", "Кадамдуу анкета → WhatsApp": "Пошаговая анкета → WhatsApp", "Кызматтар, пикирлер, суроо-жооп": "Услуги, отзывы, вопросы-ответы", "2 жолу акысыз оңдоо": "2 бесплатные правки", "Каталог-дүкөн": "Каталог-магазин", "Instagram-дүкөндөр жана соода үчүн.": "Для Instagram-магазинов и торговли.", "Издөө, категориялар, себет": "Поиск, категории, корзина", "Заказ WhatsApp аркылуу": "Заказ через WhatsApp", "Товарлар Google Таблицадан": "Товары из Google Таблицы", "Айлык колдоо (текст, баа, сүрөт жаңылоо) — 3 000 сом/ай, каалаган учурда токтотсо болот.": "Ежемесячная поддержка (обновление текстов, цен, фото) — 3 000 сом/мес, можно отключить в любой момент.", "Жазасыз": "Вы пишете", "WhatsApp'ка бизнесиңиздин түрүн жана Instagram баракчаңызды жибересиз.": "Присылаете в WhatsApp вид бизнеса и ссылку на Instagram.", "1 күндө демо": "Демо за 1 день", "Сиздин бизнеске ылайыкталган демо сайтты акысыз көрсөтөбүз.": "Бесплатно показываем демо-сайт под ваш бизнес.", "7 күндө сайт": "Сайт за 7 дней", "Логотип, тексттер, сүрөттөрдү алып, толук сайтты бүтүрөбүз.": "Берём логотип, тексты и фото и делаем готовый сайт.", "Көрүп, анан төлөйсүз": "Смотрите, потом платите", "Сайт иштеп жатканын текшерип, ыраазы болсоңуз — төлөйсүз.": "Проверяете, что сайт работает, и платите, если довольны.", "Көп берилген суроолор": "Частые вопросы", "Эмне үчүн алдын ала төлөм албайсыздар?": "Почему вы не берёте предоплату?", "Сиз тобокелге барбашыңыз керек. Сайтты толук бүтүрүп, иштеп жатканын көрсөтөбүз — ыраазы болсоңуз гана төлөйсүз.": "Вы не должны рисковать. Мы полностью делаем сайт и показываем, что он работает — платите, только если довольны.", "Сайт кимдики болот?": "Чей будет сайт?", "Сиздики. Домен сиздин атыңызга катталат, сайттын бардык файлдары сизге өткөрүлүп берилет.": "Ваш. Домен оформляется на вас, все файлы сайта передаются вам.", "Ай сайын кошумча төлөм барбы?": "Есть ли ежемесячная плата?", "Милдеттүү эмес. Сайт бекер хостингде иштейт. Домен үчүн жылына бир жолу өзүңүз төлөйсүз. Сайтты биз жаңыласын десеңиз — айлык колдоо 3 000 сом.": "Не обязательно. Сайт работает на бесплатном хостинге. За домен вы платите сами раз в год. Если хотите, чтобы мы обновляли сайт, — поддержка 3 000 сом в месяц.", "Мен компьютер колдоно албайм. Кыйын болобу?": "Я не разбираюсь в компьютерах. Будет сложно?", "Жок. Бардыгын биз жасайбыз. Сизден логотип, тексттер жана сүрөттөр гана керек — аларды WhatsApp аркылуу эле жибересиз.": "Нет. Всё делаем мы. От вас нужны только логотип, тексты и фото — их можно прислать прямо в WhatsApp.", "Instagram баракчам бар, сайт эмнеге керек?": "У меня есть Instagram, зачем сайт?", "Instagram'да кардар суроо берип, жооп күтөт. Сайтта баасын өзү көрөт, анкетаны же заказды өзү жиберет — 24 саат, сиздин катышууңузсуз.": "В Instagram клиент задаёт вопрос и ждёт ответа. На сайте он сам видит цену и сам отправляет анкету или заказ — 24 часа, без вашего участия.", "Бизнесиңиз үчүн демону эртең көрүңүз": "Посмотрите демо для своего бизнеса уже завтра", "WhatsApp'ка бизнесиңиздин түрүн жазыңыз — 1 күндө акысыз демо даярдайбыз.": "Напишите в WhatsApp, какой у вас бизнес — подготовим бесплатное демо за 1 день.", "WhatsApp'ка жазуу": "Написать в WhatsApp", "© 2026 Webka · Бишкек, Кыргызстан": "© 2026 Webka · Бишкек, Кыргызстан"};
+const nodes=[];
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+while(n=w.nextNode()){const k=n.nodeValue.trim();if(RU[k]!==undefined)nodes.push([n,n.nodeValue,n.nodeValue.replace(k,RU[k]).replace(/^\s+\./,".")]);}
+const T={ky:"Webka — сайт 7 күндө",ru:"Webka — сайт за 7 дней"};
+function setLang(l){
+  nodes.forEach(([n,ky,ru])=>{n.nodeValue=l==="ru"?ru:ky;});
+  document.documentElement.lang=l==="ru"?"ru":"ky";document.title=T[l];
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  try{localStorage.setItem("webka-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem("webka-lang")}catch(e){}
+if(saved==="ru"||(!saved&&/^ru/i.test(navigator.language||"")))setLang("ru");
+}
+</script>
+</body>
+</html>

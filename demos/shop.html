@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сиздин дүкөн — кыргызча китеп дүкөнү</title>
+<style>
+:root{--g:#1d4a34;--g2:#2c6a4b;--g3:#e7efe9;--cream:#faf6ee;--gold:#c8a24a;--ink:#1c2320;--muted:#66706b;--line:#e8e2d5;--red:#c8432b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:90px}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.demo{background:#fff4cf;color:#7a5b00;font-size:12.5px;text-align:center;padding:6px 10px}
+
+header{background:var(--g);color:#fff;padding:14px 0 18px;position:sticky;top:0;z-index:40;box-shadow:0 6px 20px -10px rgba(0,0,0,.4)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--cream);display:grid;place-items:center;border:2px solid var(--gold)}
+.logo svg{width:24px;height:24px;color:var(--g)}
+.brand b{display:block;font-size:20px;letter-spacing:.5px;font-family:Georgia,"Times New Roman",serif}
+.brand small{font-size:11.5px;color:#cfe0d5;letter-spacing:.4px}
+.wa-top{background:#25d366;color:#06331a;border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px;text-decoration:none;display:flex;gap:6px;align-items:center}
+.search{margin-top:14px;position:relative}
+.search input{width:100%;font:inherit;font-size:16.5px;padding:15px 16px 15px 46px;border-radius:14px;border:0;background:#fff;color:var(--ink);outline:none;box-shadow:inset 0 0 0 2px transparent}
+.search input:focus{box-shadow:inset 0 0 0 2px var(--gold)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+
+.hero{padding:18px 0 4px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.2;color:var(--g)}
+.hero p{color:var(--muted);font-size:14.5px;margin-top:4px}
+
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;padding:10px 15px;border-radius:999px}
+.cat.on{background:var(--g);color:#fff;border-color:var(--g)}
+
+.count{font-size:13.5px;color:var(--muted);margin:10px 0 2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.book{background:#fff;border-radius:16px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column}
+.cover{aspect-ratio:3/4.1;border-radius:10px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;color:#fff;box-shadow:inset 6px 0 0 rgba(0,0,0,.18)}
+.cover .ct{font-family:Georgia,serif;font-weight:700;font-size:17px;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cover .ca{font-size:11.5px;opacity:.9;letter-spacing:.3px}
+.cover .orn{position:absolute;right:-18px;bottom:-18px;width:80px;height:80px;border-radius:50%;border:10px solid rgba(255,255,255,.14)}
+.badge{position:absolute;top:8px;right:8px;font-size:11px;font-weight:800;padding:4px 7px;border-radius:7px;background:var(--red);color:#fff}
+.book h3{font-size:14.5px;font-weight:700;margin-top:10px;line-height:1.25}
+.book .au{font-size:12.5px;color:var(--muted);margin-top:2px}
+.st{font-size:12px;font-weight:700;margin-top:6px}
+.st.ok{color:#1d8a4e}.st.no{color:var(--red)}
+.pr{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.pr b{font-size:17px;color:var(--g)}
+.pr s{font-size:12.5px;color:var(--muted)}
+.add{margin-top:auto;padding-top:10px}
+.add button{width:100%;border:0;border-radius:11px;padding:11px;font-weight:700;font-size:14px;background:var(--g);color:#fff;transition:transform .12s}
+.add button:active{transform:scale(.96)}
+.add button.in{background:var(--g3);color:var(--g)}
+.add button:disabled{background:#efede8;color:#9a9f9c}
+.empty{background:#fff;border:1px dashed #cfc6b3;border-radius:16px;padding:26px 18px;text-align:center;margin-top:10px}
+.empty b{display:block;font-size:17px;margin-bottom:6px}
+.empty p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#06331a;border:0;border-radius:13px;padding:13px 18px;font-weight:800;font-size:15.5px;text-decoration:none}
+
+.info{display:grid;gap:10px;margin-top:28px}
+.info div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.info b{display:block;color:var(--g);margin-bottom:2px}
+
+/* cart bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:var(--g);color:#fff;border-radius:16px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .25s ease;border:0;width:auto;font-size:15.5px}
+.bar.show{transform:none}
+.bar .l{display:flex;align-items:center;gap:10px;font-weight:700}
+.bar .n{background:var(--gold);color:#1c1c1c;border-radius:9px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;font-weight:800}
+.bar .r{font-weight:800}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--cream);border-radius:22px 22px 0 0;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .28s ease;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet.show{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:#d5cfc2;margin:4px auto 12px}
+.sheet h2{font-family:Georgia,serif;color:var(--g);font-size:22px;margin-bottom:10px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.mini{width:44px;height:58px;border-radius:6px;flex:none}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t span{font-size:13px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--cream);font-size:17px;font-weight:700;color:var(--g)}
+.qty i{font-style:normal;font-weight:800;min-width:16px;text-align:center}
+.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:12px 2px;border-top:1px dashed #d5cfc2;margin-top:8px;color:var(--g)}
+.f{display:grid;gap:10px;margin-top:6px}
+.f label{font-size:13px;font-weight:700;color:var(--muted)}
+.f input{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:12px;border:1px solid var(--line);background:#fff;margin-top:4px;outline:none}
+.f input:focus{border-color:var(--g2)}
+.seg{display:flex;gap:8px;margin-top:4px}
+.seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-weight:700;font-size:14.5px;color:var(--ink)}
+.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.err{border-color:var(--red)!important}
+.send{width:100%;margin-top:12px}
+.done{text-align:center;padding:22px 6px}
+.done .ic{width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;margin:0 auto 12px}
+.done p{color:var(--muted);margin:6px 0 16px}
+[hidden]{display:none!important}
+
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.info{grid-template-columns:repeat(3,1fr)}.sheet{max-width:520px;left:50%;transform:translate(-50%,105%)}.sheet.show{transform:translate(-50%,0)}.bar{max-width:520px;left:50%;right:auto;width:520px;margin-left:-260px}}
+</style>
+</head>
+<body>
+<div class="demo">Демо — Сиздин дүкөн үчүн сайттын сунушу · китептер жана баалар үлгү катары</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1Z"/><path d="M12 6v14"/></svg></div>
+        <div><b>СИЗДИН ДҮКӨН</b><small>КЫРГЫЗЧА КИТЕП ДҮКӨНҮ</small></div>
+      </div>
+      <a class="wa-top" href="https://wa.me/996700000000" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Китептин аты же автору…" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Керектүү китепти бир заматта табыңыз</h1>
+    <p>Издеңиз, тандаңыз, заказ бериңиз — WhatsApp аркылуу 1 мүнөттө.</p>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <b>Бул китеп табылган жок</b>
+    <p>Балким бизде бар, бирок сайтка кошула элек. Сурап көрүңүз!</p>
+    <a class="btn-wa" id="ask" href="#" target="_blank" rel="noopener">WhatsApp'тан суроо</a>
+  </div>
+
+  <div class="info">
+    <div><b>📍 Дарек</b>Бишкек, Чүй пр. 1</div>
+    <div><b>🚚 Жеткирүү</b>Бишкек боюнча жана облустарга жөнөтүү</div>
+    <div><b>💬 Жардам</b>Ылайыктуу китепти тандоого жардам беребиз</div>
+  </div>
+</main>
+
+<button class="bar" id="bar"><span class="l"><span class="n" id="bn">0</span>Себет</span><span class="r" id="bt">0 сом</span></button>
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div id="cartView">
+    <h2>Себетиңиз</h2>
+    <div id="items"></div>
+    <div class="tot"><span>Жалпы</span><span id="tt">0 сом</span></div>
+    <div class="f">
+      <div><label>Атыңыз</label><input id="nm" placeholder="Мисалы: Айгерим"></div>
+      <div><label>Телефон</label><input id="ph" type="tel" placeholder="0700 123 456"></div>
+      <div><label>Кантип аласыз?</label>
+        <div class="seg"><button type="button" class="on" data-d="pick">Дүкөндөн алам</button><button type="button" data-d="del">Жеткирүү</button></div>
+      </div>
+      <div id="adrBox" hidden><label>Дарек</label><input id="adr" placeholder="Шаар, көчө, үй"></div>
+    </div>
+    <a class="btn-wa send" id="send" href="#">Заказ берүү · WhatsApp</a>
+  </div>
+  <div class="done" id="done" hidden>
+    <div class="ic">✓</div>
+    <h2>Заказ даяр!</h2>
+    <p>WhatsApp ачылды — «Жөнөтүү» баскычын басыңыз. Менеджер заказды ырастайт.</p>
+    <button class="btn-wa" id="close" type="button">Жабуу</button>
+  </div>
+</div>
+
+<script>
+const WA="996700000000";
+const COLORS=["#1d4a34","#7a2e2e","#24456e","#8a5a1b","#4b3b72","#2f6b5f","#9b3d58","#3d5a2a"];
+// Catalog — in production this list is loaded from the shop's Google Sheet
+const BOOKS=[
+ {t:"Ак кеме",a:"Чыңгыз Айтматов",c:"Адабият",p:450,s:1},
+ {t:"Жамийла",a:"Чыңгыз Айтматов",c:"Адабият",p:350,s:1},
+ {t:"Биринчи мугалим",a:"Чыңгыз Айтматов",c:"Адабият",p:300,s:1},
+ {t:"Кылым карытар бир күн",a:"Чыңгыз Айтматов",c:"Адабият",p:550,o:650,s:1},
+ {t:"Манас",a:"Кыскартылган баян",c:"Адабият",p:900,s:1},
+ {t:"Алиппе",a:"Балдар үчүн",c:"Балдар",p:250,s:1},
+ {t:"Кыргыз эл жомоктору",a:"Жыйнак",c:"Балдар",p:400,o:480,s:1},
+ {t:"Сүрөттүү сөздүк",a:"3–7 жаш",c:"Балдар",p:450,s:1},
+ {t:"Жаныбарлар дүйнөсү",a:"Энциклопедия",c:"Балдар",p:500,s:0},
+ {t:"Пайгамбарлар баяны",a:"Диний адабият",c:"Дин",p:600,s:1},
+ {t:"Адеп-ахлак",a:"Диний адабият",c:"Дин",p:400,s:1},
+ {t:"Намаз окуу",a:"Колдонмо",c:"Дин",p:200,s:1},
+ {t:"Атомдук адаттар",a:"Котормо",c:"Өнүгүү",p:650,s:1},
+ {t:"Бай ата, кедей ата",a:"Котормо",c:"Өнүгүү",p:600,o:700,s:1},
+ {t:"Акча психологиясы",a:"Котормо",c:"Өнүгүү",p:550,s:0},
+ {t:"Убакытты башкаруу",a:"Котормо",c:"Өнүгүү",p:480,s:1}
+].map((b,i)=>({...b,id:i,col:COLORS[i%COLORS.length]}));
+const CATS=["Баары","Балдар","Дин","Адабият","Өнүгүү","Арзандатуу"];
+let cat="Баары", q="", cart={}, delivery="pick";
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" сом";
+const norm=s=>s.toLowerCase().replace(/ё/g,"е").trim();
+
+$("cats").innerHTML=CATS.map(c=>`<button class="cat${c===cat?" on":""}" data-c="${c}">${c==="Арзандатуу"?"🔥 ":""}${c}</button>`).join("");
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".cat"); if(!b) return; cat=b.dataset.c; document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x===b)); render();});
+$("q").addEventListener("input",e=>{q=e.target.value; render();});
+
+function cover(b){return `<div class="cover" style="background:linear-gradient(160deg,${b.col},${b.col}cc)"><span class="ca">${b.a}</span><span class="ct">${b.t}</span><span class="orn"></span>${b.o?`<span class="badge">−${Math.round((1-b.p/b.o)*100)}%</span>`:""}</div>`;}
+function render(){
+  const nq=norm(q);
+  const list=BOOKS.filter(b=>(cat==="Баары"||(cat==="Арзандатуу"?b.o:b.c===cat)) && (!nq||norm(b.t+" "+b.a).includes(nq)));
+  $("count").textContent=nq?`«${q.trim()}» боюнча: ${list.length} китеп`:`${list.length} китеп`;
+  $("empty").hidden=list.length>0;
+  $("ask").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Салам! Сиздерде «"+q.trim()+"» китеби барбы?");
+  $("grid").innerHTML=list.map(b=>`<div class="book">${cover(b)}<h3>${b.t}</h3><div class="au">${b.a}</div>
+   <div class="st ${b.s?"ok":"no"}">${b.s?"● Бар":"● Калган жок"}</div>
+   <div class="pr"><b>${fmt(b.p)}</b>${b.o?`<s>${fmt(b.o)}</s>`:""}</div>
+   <div class="add"><button data-id="${b.id}" ${b.s?"":"disabled"} class="${cart[b.id]?"in":""}">${!b.s?"Калган жок":cart[b.id]?"✓ Себетте":"Себетке салуу"}</button></div></div>`).join("");
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-id]"); if(!b) return; const id=+b.dataset.id; cart[id]=(cart[id]||0)+1; render(); updBar();});
+function totals(){let n=0,s=0; for(const id in cart){n+=cart[id]; s+=cart[id]*BOOKS[id].p;} return {n,s};}
+function updBar(){const {n,s}=totals(); $("bn").textContent=n; $("bt").textContent=fmt(s); $("bar").classList.toggle("show",n>0);}
+function renderCart(){
+  $("items").innerHTML=Object.keys(cart).map(id=>{const b=BOOKS[id]; return `<div class="item"><div class="mini" style="background:${b.col}"></div><div class="t"><b>${b.t}</b><span>${fmt(b.p)}</span></div><div class="qty"><button data-m="${id}">−</button><i>${cart[id]}</i><button data-p="${id}">+</button></div></div>`;}).join("");
+  $("tt").textContent=fmt(totals().s);
+}
+$("items").addEventListener("click",e=>{const p=e.target.dataset.p, m=e.target.dataset.m; if(p) cart[p]++; if(m){cart[m]--; if(!cart[m]) delete cart[m];} renderCart(); updBar(); render(); if(!totals().n) closeSheet();});
+function openSheet(){renderCart(); $("cartView").hidden=false; $("done").hidden=true; $("ov").classList.add("show"); $("sheet").classList.add("show");}
+function closeSheet(){$("ov").classList.remove("show"); $("sheet").classList.remove("show");}
+$("bar").addEventListener("click",openSheet); $("ov").addEventListener("click",closeSheet); $("close").addEventListener("click",closeSheet);
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{delivery=b.dataset.d; document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b)); $("adrBox").hidden=delivery!=="del";}));
+$("send").addEventListener("click",e=>{
+  e.preventDefault();
+  const req=[$("nm"),$("ph")].concat(delivery==="del"?[$("adr")]:[]); let ok=true;
+  req.forEach(i=>{const bad=!i.value.trim(); i.classList.toggle("err",bad); if(bad) ok=false;});
+  if(!ok) return;
+  const lines=Object.keys(cart).map(id=>`• ${BOOKS[id].t} × ${cart[id]} = ${fmt(cart[id]*BOOKS[id].p)}`).join("\n");
+  const msg=`📚 САЙТТАН ЗАКАЗ\n\n${lines}\n\nЖалпы: ${fmt(totals().s)}\n\nАты: ${$("nm").value.trim()}\nТелефон: ${$("ph").value.trim()}\n${delivery==="del"?"Жеткирүү: "+$("adr").value.trim():"Дүкөндөн алып кетет"}`;
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+  $("cartView").hidden=true; $("done").hidden=false;
+  cart={}; updBar(); render();
+});
+document.addEventListener("input",e=>e.target.classList&&e.target.classList.remove("err"));
+render();
+</script>
+</body>
+</html>

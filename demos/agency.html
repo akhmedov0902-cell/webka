@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сиздин агенттик — Түркияда расмий жумуш</title>
+<meta name="description" content="Сиздин агенттик — 2018-жылдан бери Түркияга расмий жумушка жиберет. Лицензия №000000.">
+<style>
+:root{
+  --navy:#0f2a6b; --navy-2:#173a8f; --blue:#2453c9; --red:#e2312b;
+  --ink:#111827; --muted:#5b6474; --line:#e6e9f0; --bg:#f6f7fb; --card:#fff;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* demo ribbon */
+.demo{background:#fff7d6;color:#7a5b00;font-size:12.5px;text-align:center;padding:6px 12px;border-bottom:1px solid #f1e3a8}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;color:var(--navy);font-size:18px}
+.mark{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--navy);position:relative;flex:none}
+.mark:before{content:"";position:absolute;left:8px;top:9px;width:18px;height:14px;border-left:4px solid var(--navy);border-bottom:4px solid var(--navy);border-radius:0 0 0 14px;transform:rotate(-35deg)}
+.mark:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red);left:15px;top:5px}
+nav.links{display:none;gap:26px;font-size:15px;color:var(--muted);font-weight:500}
+nav.links a:hover{color:var(--navy)}
+.lang{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;font:600 13px/1 inherit;font-family:inherit;padding:7px 11px;border-radius:999px;color:var(--muted);cursor:pointer}
+.lang button.on{background:var(--navy);color:#fff}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2b5be0 0,transparent 60%),linear-gradient(160deg,var(--navy) 0,#0b1f52 100%);color:#fff;padding:42px 0 54px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;border:40px solid rgba(255,255,255,.05)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 4px rgba(62,224,122,.2)}
+.hero h1{font-size:clamp(30px,7.4vw,52px);line-height:1.08;letter-spacing:-.8px;margin:18px 0 14px;font-weight:800;max-width:720px}
+.hero h1 em{font-style:normal;color:#ffd166}
+.hero p.lead{font-size:17px;color:#d6defa;max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:16px;padding:15px 22px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:#25d366;color:#06331a}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-navy{background:var(--navy);color:#fff;width:100%}
+.btn svg{width:20px;height:20px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-30px;position:relative;z-index:2}
+.stat{background:var(--card);border-radius:var(--radius);padding:18px 16px;box-shadow:0 10px 30px -12px rgba(15,42,107,.25);border:1px solid var(--line)}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+.stat span{font-size:13.5px;color:var(--muted)}
+.stat.award b{color:var(--red)}
+
+/* sections */
+section{padding:56px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.2px}
+h2{font-size:clamp(25px,5.6vw,36px);line-height:1.15;letter-spacing:-.5px;margin:8px 0 10px;font-weight:800}
+.sub{color:var(--muted);max-width:620px}
+
+/* vacancies */
+.vac{display:grid;gap:14px;margin-top:24px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.vcard.hot{border:2px solid var(--navy);background:linear-gradient(180deg,#f2f5ff 0,#fff 60%)}
+.vcard .tag{position:absolute;top:16px;right:16px;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--red);color:#fff}
+.vcard .tag.sample{background:#eef0f5;color:var(--muted)}
+.vcard h3{font-size:19px;font-weight:800;padding-right:90px}
+.vcard .where{color:var(--muted);font-size:14px;margin:3px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font-size:13px;font-weight:600;background:#eef2ff;color:var(--navy);padding:6px 10px;border-radius:10px}
+.chip.money{background:#e7f8ee;color:#0e7a3b}
+.vcard .btn{padding:12px 16px;font-size:15px}
+
+/* steps */
+.steps{display:grid;gap:12px;margin-top:24px;counter-reset:s}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}
+.step h4{font-size:16.5px;font-weight:700}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* trust */
+.trust{display:grid;gap:12px;margin-top:24px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:var(--navy)}
+.ic svg{width:22px;height:22px}
+.tcard h4{font-size:16.5px;font-weight:700}
+.tcard p{color:var(--muted);font-size:14.5px}
+
+/* docs */
+.docs{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px;margin-top:24px}
+.docs li{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);font-weight:600}
+.docs li:last-child{border-bottom:0}
+.docs li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:#e7f8ee;color:#0e7a3b;display:grid;place-items:center;font-size:14px;font-weight:800}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* reviews */
+.revs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:0 20px 8px}
+.rev{flex:0 0 84%;max-width:340px;scroll-snap-align:start;background:var(--card);border:1px dashed #c9cfdb;border-radius:var(--radius);padding:20px;color:var(--muted)}
+.rev .stars{color:#f5b301;letter-spacing:2px;margin-bottom:8px}
+.rev b{display:block;color:var(--ink);margin-top:12px;font-size:14px}
+
+/* faq */
+.faq{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 20px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--blue);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+/* form */
+.apply{background:linear-gradient(160deg,var(--navy) 0,#0b1f52 100%);color:#fff;border-radius:24px;padding:26px 20px;margin-top:24px}
+.apply h2{color:#fff}
+.apply .sub{color:#c9d3f5}
+form{display:grid;gap:12px;margin-top:18px}
+label{font-size:13px;font-weight:600;color:#c9d3f5}
+input,select{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;margin-top:6px;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#9fb0e3}
+select option{color:#111}
+textarea{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;margin-top:6px;resize:vertical}
+textarea::placeholder{color:#9fb0e3}
+input[type=date]{min-height:50px}
+.prog{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-top:20px;overflow:hidden}
+.prog-bar{height:100%;width:33%;background:#ffd166;border-radius:99px;transition:width .3s ease}
+.prog-lbl{font-size:13px;color:#c9d3f5;margin-top:8px;font-weight:600}
+fieldset.stp{border:0;display:grid;gap:14px}
+fieldset.stp[hidden]{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:block;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:15px;font-weight:600;transition:all .15s}
+.opt input:checked+span{background:#ffd166;border-color:#ffd166;color:#1a1a1a}
+.opt input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#dbe3fb;font-weight:500}
+.agree input{width:22px;height:22px;flex:none;margin:1px 0 0;-webkit-appearance:checkbox;appearance:auto;accent-color:#25d366}
+.nav-btns{display:flex;gap:10px;margin-top:6px}
+.nav-btns .btn{flex:1}
+.nav-btns .btn[hidden]{display:none}
+.btn-light{background:#fff;color:var(--navy)}
+.err{border-color:#ff6b6b!important;box-shadow:0 0 0 3px rgba(255,107,107,.25)}
+.opts.err{border-radius:12px;padding:4px;margin-left:-4px}
+.done{text-align:center;padding:24px 0 6px}
+form[hidden],.prog[hidden],.prog-lbl[hidden],.done[hidden]{display:none!important}
+.done-ic{width:64px;height:64px;border-radius:50%;background:#25d366;color:#fff;font-size:32px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}
+.done h3{font-size:22px;margin-bottom:8px}
+.done p{color:#c9d3f5;margin-bottom:18px}
+@media(min-width:760px){fieldset.stp{grid-template-columns:1fr 1fr}fieldset.stp .full{grid-column:span 2}}
+
+/* contacts */
+.contacts{display:grid;gap:12px;margin-top:24px}
+.ccard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.ccard small{display:block;color:var(--muted);font-size:13px}
+.ccard strong{font-size:16.5px}
+
+footer{margin-top:56px;padding:28px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* floating wa */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4)}
+.fab svg{width:30px;height:30px;color:#fff}
+
+@media(min-width:760px){
+  nav.links{display:flex}
+  .hero{padding:72px 0 90px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .vac{grid-template-columns:repeat(2,1fr)}
+  .vcard.hot{grid-column:span 2}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .contacts{grid-template-columns:repeat(3,1fr)}
+  .apply{padding:40px}
+  form{grid-template-columns:1fr 1fr}
+  form .full{grid-column:span 2}
+  .rev{flex-basis:32%}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" data-i18n="demo">Демо версия — Сиздин агенттик үчүн сайттын сунушу</div>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo"><span class="mark" aria-hidden="true"></span>СИЗДИН АГЕНТТИК</a>
+    <nav class="links">
+      <a href="#vacancies" data-i18n="nav1">Вакансиялар</a>
+      <a href="#how" data-i18n="nav2">Кантип иштейбиз</a>
+      <a href="#docs" data-i18n="nav3">Документтер</a>
+      <a href="#contacts" data-i18n="nav4">Байланыш</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Тил">
+      <button data-lang="ky" class="on">KG</button>
+      <button data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-top:42px">
+    <div class="wrap">
+      <span class="badge"><i></i><span data-i18n="badge">2018-жылдан бери · Лицензия №000000</span></span>
+      <h1 data-i18n-html="h1">Түркияда <em>расмий жумуш</em> — ишенимдүү агенттик аркылуу</h1>
+      <p class="lead" data-i18n="lead">Түркиянын мейманканаларына жумушка жиберебиз: жатакана, тамак жана авиабилет менен. 5000ден ашык кардар бизге ишенди.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/996700000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          <span data-i18n="cta1">WhatsApp'ка жазуу</span>
+        </a>
+        <a class="btn btn-ghost" href="#apply" data-i18n="cta2">📝 Онлайн анкета · 3 мүнөт</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>2018</b><span data-i18n="s1">жылдан бери иштейбиз</span></div>
+      <div class="stat"><b>5000+</b><span data-i18n="s2">ыраазы кардар</span></div>
+      <div class="stat"><b>№000000</b><span data-i18n="s3">мамлекеттик лицензия</span></div>
+      <div class="stat award"><b>24/7</b><span data-i18n="s4">колдоо</span></div>
+    </div>
+  </div>
+
+  <!-- Vacancies -->
+  <section id="vacancies">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="vEye">Вакансиялар</div>
+      <h2 data-i18n="vH">Азыр кабыл алуу жүрүп жатат</h2>
+      <p class="sub" data-i18n="vSub">Бош орундар тез толот. Кызыктырган жумушту тандап, WhatsApp аркылуу арыз калтырыңыз.</p>
+
+      <div class="vac">
+        <article class="vcard hot">
+          <span class="tag" data-i18n="hot">2027-жыл</span>
+          <h3>Мейманкана 5★</h3>
+          <div class="where" data-i18n="vWhere1">Мейманкана · Түркия</div>
+          <div class="chips">
+            <span class="chip" data-i18n="c1">Жатакана</span>
+            <span class="chip" data-i18n="c2">Авиабилет</span>
+            <span class="chip" data-i18n="c3">Тамак</span>
+            <span class="chip money" data-i18n="c4">Айлык 800$дан</span>
+          </div>
+          <a class="btn btn-navy js-wa" data-job="Мейманкана 5★" href="#" data-i18n="apply">Арыз калтыруу</a>
+        </article>
+
+        <article class="vcard">
+          <span class="tag sample" data-i18n="sample">Үлгү</span>
+          <h3 data-i18n="j2">Официант / Бармен</h3>
+          <div class="where" data-i18n="vWhere2">Мейманкана · Анталья</div>
+          <div class="chips">
+            <span class="chip" data-i18n="c1">Жатакана</span>
+            <span class="chip" data-i18n="c3">Тамак</span>
+            <span class="chip money" data-i18n="cTbd">Айлык: такталат</span>
+          </div>
+          <a class="btn btn-navy js-wa" data-job="Официант / Бармен" href="#" data-i18n="apply">Арыз калтыруу</a>
+        </article>
+
+        <article class="vcard">
+          <span class="tag sample" data-i18n="sample">Үлгү</span>
+          <h3 data-i18n="j3">Бөлмө тазалоочу</h3>
+          <div class="where" data-i18n="vWhere2">Мейманкана · Анталья</div>
+          <div class="chips">
+            <span class="chip" data-i18n="c1">Жатакана</span>
+            <span class="chip" data-i18n="c3">Тамак</span>
+            <span class="chip money" data-i18n="cTbd">Айлык: такталат</span>
+          </div>
+          <a class="btn btn-navy js-wa" data-job="Горничная" href="#" data-i18n="apply">Арыз калтыруу</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="hEye">Кантип иштейбиз</div>
+      <h2 data-i18n="hH">4 кадам — жана сиз Түркиядасыз</h2>
+      <div class="steps">
+        <div class="step"><div><h4 data-i18n="st1h">Онлайн анкета</h4><p data-i18n="st1p">Сайттан 3 мүнөттө анкета толтурасыз — кеңсеге келүүнүн кереги жок.</p></div></div>
+        <div class="step"><div><h4 data-i18n="st2h">Маектешүү</h4><p data-i18n="st2p">Менеджер чалып, ылайыктуу вакансияны чогуу тандайбыз.</p></div></div>
+        <div class="step"><div><h4 data-i18n="st3h">Документтер</h4><p data-i18n="st3p">Келишим түзүп, бардык документтерди даярдоого жардам беребиз.</p></div></div>
+        <div class="step"><div><h4 data-i18n="st4h">Учуп кетесиз</h4><p data-i18n="st4p">Жумуш ордуна жетип, жатаканага жайгашып, ишке киришесиз.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section id="legal">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="tEye">Эмне үчүн биз</div>
+      <h2 data-i18n="tH">Мыйзамдуу жана ачык</h2>
+      <div class="trust">
+        <div class="tcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h4 data-i18n="t1h">Мамлекеттик лицензия</h4><p data-i18n="t1p">Лицензия №000000. Расмий иштейбиз, ар бир кардар менен келишим түзөбүз.</p></div></div>
+        <div class="tcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><h4 data-i18n="t2h">Жатакана (ложман)</h4><p data-i18n="t2p">Кызматкерлер жашай турган жатакананын сүрөттөрүн алдын ала көрсөтөбүз.</p></div></div>
+        <div class="tcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-1.5 8.5 5-3 5 3-1.5-8.5"/></svg></div><div><h4 data-i18n="t3h">Ар бир кардарга жеке менеджер</h4><p data-i18n="t3p">Ишибиз расмий сыйлык менен бааланган.</p></div></div>
+        <div class="tcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-2a4 4 0 0 0-5-3.9M9 20H2v-2a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v2H9Z"/><circle cx="7.5" cy="7" r="3.5"/><circle cx="17" cy="8" r="3"/></svg></div><div><h4 data-i18n="t4h">5000ден ашык кардар</h4><p data-i18n="t4p">2018-жылдан бери миңдеген адамды жумушка жибердик.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Docs -->
+  <section id="docs">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="dEye">Документтер</div>
+      <h2 data-i18n="dH">Эмне даярдоо керек</h2>
+      <ul class="docs">
+        <li data-i18n="d1">Эл аралык паспорт</li>
+        <li data-i18n="d2">ID-карта (ички паспорт)</li>
+        <li data-i18n="d3">Сүрөт</li>
+        <li data-i18n="d4">Калган документтерди кеңседе айтабыз</li>
+      </ul>
+      <p class="note" data-i18n="dNote">* Толук тизме вакансияга жараша. Кеңседен же WhatsApp'тан тактаңыз.</p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="rEye">Пикирлер</div>
+      <h2 data-i18n="rH">Кардарларыбыз эмне дейт</h2>
+      <div class="revs">
+        <div class="rev"><div class="stars">★★★★★</div><span data-i18n="rP">Бул жерге Instagram'дагы чыныгы кардарлардын пикирлери жана видеолору коюлат.</span><b data-i18n="rN">Кардардын аты</b></div>
+        <div class="rev"><div class="stars">★★★★★</div><span data-i18n="rP">Бул жерге Instagram'дагы чыныгы кардарлардын пикирлери жана видеолору коюлат.</span><b data-i18n="rN">Кардардын аты</b></div>
+        <div class="rev"><div class="stars">★★★★★</div><span data-i18n="rP">Бул жерге Instagram'дагы чыныгы кардарлардын пикирлери жана видеолору коюлат.</span><b data-i18n="rN">Кардардын аты</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="eyebrow">FAQ</div>
+      <h2 data-i18n="fH">Көп берилүүчү суроолор</h2>
+      <div class="faq">
+        <details><summary data-i18n="q1">Тил билүү керекпи?</summary><p data-i18n="a1">Вакансияга жараша. Кээ бир жумуштарга түрк же англис тилинин негиздери жетиштүү. Маектешүүдө тактайбыз.</p></details>
+        <details><summary data-i18n="q2">Кызматыңыздар канча турат?</summary><p data-i18n="a2">Баасы вакансияга жана өлкөгө жараша. Так маалымат үчүн WhatsApp'ка жазыңыз.</p></details>
+        <details><summary data-i18n="q3">Кеңсеге келсем болобу?</summary><p data-i18n="a3">Албетте. Дарегибиз: Бишкек, Чүй пр. 1. Келээрден мурун телефон чалып коюңуз.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online anketa -->
+  <section id="apply">
+    <div class="wrap">
+      <div class="apply">
+        <div class="eyebrow" style="color:#ffd166" data-i18n="aEye">Онлайн анкета</div>
+        <h2 data-i18n="fmH">Кеңсеге келбей эле анкета толтуруңуз</h2>
+        <p class="sub" data-i18n="fmSub">Бишкекте болобу, айылда болобу — 3 мүнөттө телефондон толтуруңуз. Менеджер сиз менен байланышат.</p>
+
+        <div class="prog"><div class="prog-bar" id="progBar"></div></div>
+        <div class="prog-lbl"><span id="stepNo">1</span>/3 · <span id="stepName" data-i18n="sn1">Жеке маалымат</span></div>
+
+        <form id="form" novalidate>
+          <!-- Step 1 -->
+          <fieldset class="stp" data-step="1">
+            <div class="full"><label for="nm" data-i18n="fName">Аты-жөнүңүз</label><input id="nm" required autocomplete="name" data-i18n-ph="phName" placeholder="Мисалы: Асанов Айбек"></div>
+            <div><label for="bd" data-i18n="fBirth">Туулган күнүңүз</label><input id="bd" type="date" required></div>
+            <div><label for="ph" data-i18n="fPhone">Телефон / WhatsApp</label><input id="ph" required type="tel" autocomplete="tel" placeholder="0700 123 456"></div>
+            <div class="full"><label data-i18n="fGender">Жынысыңыз</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="gender" required><span data-i18n="gM">Эркек</span></label>
+                <label class="opt"><input type="radio" name="gender"><span data-i18n="gF">Аял</span></label>
+              </div>
+            </div>
+            <div><label for="rg" data-i18n="fRegion">Облусуңуз</label>
+              <select id="rg" required>
+                <option value="" data-i18n="choose">Тандаңыз</option>
+                <option data-i18n="r1">Бишкек</option><option data-i18n="r2">Чүй облусу</option>
+                <option data-i18n="r3">Ош шаары</option><option data-i18n="r4">Ош облусу</option>
+                <option data-i18n="r5">Жалал-Абад облусу</option><option data-i18n="r6">Баткен облусу</option>
+                <option data-i18n="r7">Нарын облусу</option><option data-i18n="r8">Талас облусу</option>
+                <option data-i18n="r9">Ысык-Көл облусу</option>
+              </select>
+            </div>
+            <div><label for="vl" data-i18n="fVillage">Шаар / айыл</label><input id="vl" data-i18n-ph="phVillage" placeholder="Мисалы: Кара-Балта"></div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset class="stp" data-step="2" hidden>
+            <div class="full"><label data-i18n="fPass">Эл аралык паспортуңуз барбы?</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="pass" required><span data-i18n="pY">Бар</span></label>
+                <label class="opt"><input type="radio" name="pass"><span data-i18n="pN">Жок</span></label>
+                <label class="opt"><input type="radio" name="pass"><span data-i18n="pP">Жасатып жатам</span></label>
+              </div>
+            </div>
+            <div class="full"><label data-i18n="fAbroad">Чет өлкөдө иштеп көрдүңүзбү?</label>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="abroad" required><span data-i18n="yes">Ооба</span></label>
+                <label class="opt"><input type="radio" name="abroad"><span data-i18n="no">Жок</span></label>
+              </div>
+            </div>
+            <div class="full"><label data-i18n="fLang">Кайсы тилдерди билесиз?</label>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="lang"><span data-i18n="l1">Түрк тили</span></label>
+                <label class="opt"><input type="checkbox" name="lang"><span data-i18n="l2">Англис тили</span></label>
+                <label class="opt"><input type="checkbox" name="lang"><span data-i18n="l3">Орус тили</span></label>
+              </div>
+            </div>
+            <div class="full"><label for="ex" data-i18n="fExp">Кесибиңиз же иш тажрыйбаңыз</label>
+              <textarea id="ex" rows="3" data-i18n-ph="phExp" placeholder="Мисалы: 2 жыл кафеде официант болуп иштегем"></textarea></div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset class="stp" data-step="3" hidden>
+            <div class="full"><label for="jb" data-i18n="fJob">Кайсы жумуш кызыктырат?</label>
+              <select id="jb" required>
+                <option value="" data-i18n="choose">Тандаңыз</option>
+                <option value="Мейманкана 5★">Мейманкана 5★</option>
+                <option value="Официант / Бармен" data-i18n="j2">Официант / Бармен</option>
+                <option value="Горничная" data-i18n="j3">Бөлмө тазалоочу</option>
+                <option data-i18n="j4">Ашканада иштөө</option>
+                <option data-i18n="jAny">Каалаган жумуш</option>
+              </select>
+            </div>
+            <div><label for="rd" data-i18n="fReady">Качан учууга даярсыз?</label>
+              <select id="rd" required>
+                <option value="" data-i18n="choose">Тандаңыз</option>
+                <option data-i18n="w1">Азыр эле</option>
+                <option data-i18n="w2">1–2 айдан кийин</option>
+                <option data-i18n="w3">Жайкы сезонго</option>
+              </select>
+            </div>
+            <div><label for="src" data-i18n="fSrc">Бизди кайдан уктуңуз?</label>
+              <select id="src">
+                <option data-i18n="o1">Instagram</option><option data-i18n="o2">TikTok</option>
+                <option data-i18n="o3">Досторумдан / туугандарымдан</option><option data-i18n="o4">Башка</option>
+              </select>
+            </div>
+            <label class="agree full"><input type="checkbox" id="ok" required><span data-i18n="agree">Жеке маалыматтарымды Сиздин агенттик агенттигине берүүгө макулмун</span></label>
+          </fieldset>
+
+          <div class="nav-btns full">
+            <button type="button" class="btn btn-ghost" id="back" hidden data-i18n="back">← Артка</button>
+            <button type="button" class="btn btn-light" id="next" data-i18n="next">Улантуу →</button>
+            <button type="submit" class="btn btn-wa" id="submit" hidden data-i18n="send">Анкетаны жөнөтүү</button>
+          </div>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <div class="done-ic">✓</div>
+          <h3 data-i18n="dnH">Анкета даяр!</h3>
+          <p data-i18n="dnP">WhatsApp ачылды — анкетаны жиберүү үчүн "Жөнөтүү" баскычын басыңыз. Андан кийин ошол эле чатка паспортуңуздун сүрөтүн жибериңиз.</p>
+          <button class="btn btn-ghost" id="again" type="button" data-i18n="again">WhatsApp'ты кайра ачуу</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="cEye">Байланыш</div>
+      <h2 data-i18n="cH">Бизге келиңиз же чалыңыз</h2>
+      <div class="contacts">
+        <a class="ccard" href="tel:+996703910192"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></div><div><small data-i18n="cPh">Телефон</small><strong>0700 000 000</strong></div></a>
+        <a class="ccard" href="https://wa.me/996700000000" target="_blank" rel="noopener"><div class="ic" style="background:#e7f8ee;color:#0e7a3b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></div><div><small>WhatsApp</small><strong>0700 000 000</strong></div></a>
+        <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=Турусбекова+86+Бишкек" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small data-i18n="cAd">Дарек</small><strong data-i18n="addr">Бишкек, Чүй пр. 1</strong></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Сиздин агенттик · <span data-i18n="lic">Лицензия №000000</span></span>
+    <a href="https://instagram.com/turna_group_" target="_blank" rel="noopener">Instagram: @agency</a>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/996700000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+const WA = "996700000000";
+const RU = {
+  demo:"Демо-версия — предложение сайта для Сиздин агенттик",
+  nav1:"Вакансии",nav2:"Как мы работаем",nav3:"Документы",nav4:"Контакты",
+  badge:"С 2018 года · Лицензия №000000",
+  h1:"Официальная <em>работа в Турции</em> — через надёжное агентство",
+  lead:"Отправляем на работу в отели Турции: с жильём, питанием и авиабилетом. Нам доверились более 5000 клиентов.",
+  cta1:"Написать в WhatsApp",cta2:"📝 Онлайн-анкета · 3 минуты",
+  s1:"работаем с этого года",s2:"довольных клиентов",s3:"государственная лицензия",s4:"лучшее агентство года",
+  vEye:"Вакансии",vH:"Сейчас идёт набор",vSub:"Места быстро заканчиваются. Выберите работу и оставьте заявку через WhatsApp.",
+  hot:"Набор 2027",vWhere1:"Отель · Турция",vWhere2:"Отель · Анталья",
+  c1:"Жильё",c2:"Авиаперелёт",c3:"Питание",c4:"Зарплата от 800$",cTbd:"Зарплата: уточняется",
+  apply:"Оставить заявку",sample:"Пример",j2:"Официант / Бармен",j3:"Горничная",jAny:"Пока не знаю",
+  hEye:"Как мы работаем",hH:"4 шага — и вы в Турции",
+  st1h:"Онлайн-анкета",st1p:"Заполняете анкету на сайте за 3 минуты — приезжать в офис не нужно.",
+  st2h:"Собеседование",st2p:"Менеджер звонит, и мы вместе выбираем подходящую вакансию.",
+  st3h:"Документы",st3p:"Заключаем договор и помогаем подготовить все документы.",
+  st4h:"Вылет",st4p:"Прилетаете, заселяетесь в жильё и выходите на работу.",
+  tEye:"Почему мы",tH:"Легально и прозрачно",
+  t1h:"Государственная лицензия",t1p:"Лицензия №000000. Работаем официально, с каждым клиентом заключаем договор.",
+  t2h:"Жильё (лоджман)",t2p:"Заранее показываем фото жилья, где будут жить сотрудники.",
+  t3h:"Лучшее агентство 2025 года",t3p:"Наша работа отмечена официальной наградой.",
+  t4h:"Более 5000 клиентов",t4p:"С 2018 года мы отправили на работу тысячи людей.",
+  dEye:"Документы",dH:"Что нужно подготовить",
+  d1:"Заграничный паспорт",d2:"ID-карта (внутренний паспорт)",d3:"Фотография",d4:"Остальные документы подскажем в офисе",
+  dNote:"* Полный список зависит от вакансии. Уточняйте в офисе или в WhatsApp.",
+  rEye:"Отзывы",rH:"Что говорят клиенты",rP:"Здесь будут настоящие отзывы и видео клиентов из Instagram.",rN:"Имя клиента",
+  fH:"Частые вопросы",
+  q1:"Нужно ли знать язык?",a1:"Зависит от вакансии. Для некоторых работ достаточно базового турецкого или английского. Уточним на собеседовании.",
+  q2:"Сколько стоят ваши услуги?",a2:"Стоимость зависит от вакансии. Для точной информации напишите в WhatsApp.",
+  q3:"Можно прийти в офис?",a3:"Конечно. Наш адрес: Бишкек, Чуй пр. 1. Перед визитом позвоните, пожалуйста.",
+  aEye:"Онлайн-анкета",fmH:"Заполните анкету, не приезжая в офис",
+  fmSub:"Из Бишкека или из села — заполните с телефона за 3 минуты. Менеджер свяжется с вами.",
+  sn1:"Личные данные",sn2:"Документы и опыт",sn3:"Работа",
+  fName:"ФИО",phName:"Например: Асанов Айбек",fBirth:"Дата рождения",fPhone:"Телефон / WhatsApp",
+  fGender:"Пол",gM:"Мужской",gF:"Женский",fRegion:"Область",choose:"Выберите",
+  r1:"Бишкек",r2:"Чуйская область",r3:"г. Ош",r4:"Ошская область",r5:"Джалал-Абадская область",r6:"Баткенская область",r7:"Нарынская область",r8:"Таласская область",r9:"Иссык-Кульская область",
+  fVillage:"Город / село",phVillage:"Например: Кара-Балта",
+  fPass:"Есть ли загранпаспорт?",pY:"Есть",pN:"Нет",pP:"Оформляю",
+  fAbroad:"Работали ли за границей?",yes:"Да",no:"Нет",
+  fLang:"Какие языки знаете?",l1:"Турецкий",l2:"Английский",l3:"Русский",
+  fExp:"Профессия или опыт работы",phExp:"Например: 2 года работал официантом в кафе",
+  fJob:"Какая работа интересует?",j4:"Работа на кухне",fReady:"Когда готовы вылететь?",w1:"Хоть сейчас",w2:"Через 1–2 месяца",w3:"К летнему сезону",
+  fSrc:"Откуда узнали о нас?",o1:"Instagram",o2:"TikTok",o3:"От друзей / родственников",o4:"Другое",
+  agree:"Согласен(на) передать свои личные данные агентству Сиздин агенттик",
+  back:"← Назад",next:"Далее →",send:"Отправить анкету",
+  dnH:"Анкета готова!",dnP:"Открылся WhatsApp — нажмите «Отправить», чтобы переслать анкету. Затем пришлите в этот же чат фото паспорта.",again:"Открыть WhatsApp ещё раз",
+  cEye:"Контакты",cH:"Приходите или звоните",cPh:"Телефон",cAd:"Адрес",addr:"Бишкек, Чуй пр. 1",lic:"Лицензия №000000"
+};
+const KY = {};
+document.querySelectorAll("[data-i18n]").forEach(el=>KY[el.dataset.i18n]=el.textContent);
+document.querySelectorAll("[data-i18n-html]").forEach(el=>KY[el.dataset.i18nHtml]=el.innerHTML);
+document.querySelectorAll("[data-i18n-ph]").forEach(el=>KY[el.dataset.i18nPh]=el.placeholder);
+KY.sn2="Документ жана тажрыйба"; KY.sn3="Жумуш";
+let lang="ky";
+function setLang(l){
+  lang=l; const d = l==="ru"?RU:KY;
+  document.documentElement.lang = l==="ru"?"ru":"ky";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n]; if(v) el.textContent=v;});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const v=d[el.dataset.i18nHtml]; if(v) el.innerHTML=v;});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const v=d[el.dataset.i18nPh]; if(v) el.placeholder=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  try{localStorage.setItem("turna-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+try{const s=localStorage.getItem("turna-lang"); if(s) setLang(s);}catch(e){}
+
+function openWA(text){ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank"); }
+/* ---------- Online anketa ---------- */
+const $=id=>document.getElementById(id);
+const form=$("form"); let step=1, lastMsg="";
+const stepKeys={1:"sn1",2:"sn2",3:"sn3"};
+
+// vacancy buttons -> open anketa with job preselected
+document.querySelectorAll(".js-wa").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();
+  const jb=$("jb"); const want=a.dataset.job;
+  [...jb.options].forEach((o,i)=>{ if(o.value===want) jb.selectedIndex=i; });
+  $("apply").scrollIntoView({behavior:"smooth"});
+}));
+
+function showStep(n){
+  step=n;
+  form.querySelectorAll(".stp").forEach(f=>f.hidden=(+f.dataset.step!==n));
+  $("progBar").style.width=(n/3*100)+"%";
+  $("stepNo").textContent=n;
+  const nm=$("stepName"); nm.dataset.i18n=stepKeys[n];
+  nm.textContent=(lang==="ru"?RU:KY)[stepKeys[n]];
+  $("back").hidden=n===1; $("next").hidden=n===3; $("submit").hidden=n!==3;
+}
+function valid(n){
+  const fs=form.querySelector('.stp[data-step="'+n+'"]'); let ok=true, first=null;
+  fs.querySelectorAll(".err").forEach(x=>x.classList.remove("err"));
+  fs.querySelectorAll("input[required],select[required]").forEach(el=>{
+    let bad;
+    if(el.type==="radio"){ bad=!fs.querySelector('input[name="'+el.name+'"]:checked'); if(bad) el.closest(".opts").classList.add("err"); }
+    else if(el.type==="checkbox"){ bad=!el.checked; if(bad) el.closest(".agree").style.color="#ff9b9b"; else el.closest(".agree").style.color=""; }
+    else { bad=!el.value.trim(); if(bad) el.classList.add("err"); }
+    if(bad){ ok=false; first=first||el; }
+  });
+  if(first) (first.closest(".opts")||first.closest(".agree")||first).scrollIntoView({behavior:"smooth",block:"center"});
+  return ok;
+}
+form.addEventListener("change",e=>{ const o=e.target.closest(".opts"); if(o) o.classList.remove("err"); if(e.target.classList) e.target.classList.remove("err"); });
+form.addEventListener("input",e=>e.target.classList&&e.target.classList.remove("err"));
+$("next").addEventListener("click",()=>{ if(valid(step)) { showStep(step+1); $("apply").scrollIntoView({behavior:"smooth"}); } });
+$("back").addEventListener("click",()=>showStep(step-1));
+
+const radioText=name=>{const r=form.querySelector('input[name="'+name+'"]:checked'); return r?r.nextElementSibling.textContent:"—";};
+const selText=id=>{const s=$(id); return s.value===""&&s.required?"—":s.selectedOptions[0].textContent;};
+function fmtDate(v){ if(!v) return "—"; const [y,m,d]=v.split("-"); return d+"."+m+"."+y; }
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!valid(3)) return;
+  const langs=[...form.querySelectorAll('input[name="lang"]:checked')].map(c=>c.nextElementSibling.textContent).join(", ")||"—";
+  const ru=lang==="ru";
+  const L=ru
+    ? ["📝 АНКЕТА С САЙТА","ФИО","Дата рождения","Пол","Телефон","Область","Город/село","Загранпаспорт","Работал(а) за границей","Языки","Опыт","Вакансия","Готов(а) вылететь","Откуда узнал(а)"]
+    : ["📝 САЙТТАН АНКЕТА","Аты-жөнү","Туулган күнү","Жынысы","Телефон","Облусу","Шаар/айыл","Эл аралык паспорт","Чет өлкөдө иштеген","Тилдер","Тажрыйба","Вакансия","Учууга даяр","Кайдан уккан"];
+  const vals=[$("nm").value.trim(),fmtDate($("bd").value),radioText("gender"),$("ph").value.trim(),selText("rg"),$("vl").value.trim()||"—",
+    radioText("pass"),radioText("abroad"),langs,$("ex").value.trim()||"—",selText("jb"),selText("rd"),selText("src")];
+  lastMsg=L[0]+"\n\n"+vals.map((v,i)=>"• "+L[i+1]+": "+v).join("\n");
+  openWA(lastMsg);
+  form.hidden=true; document.querySelector(".prog").hidden=true; document.querySelector(".prog-lbl").hidden=true;
+  $("done").hidden=false; $("apply").scrollIntoView({behavior:"smooth"});
+});
+$("again").addEventListener("click",()=>openWA(lastMsg));
+showStep(1);
+</script>
+</body>
+</html>
